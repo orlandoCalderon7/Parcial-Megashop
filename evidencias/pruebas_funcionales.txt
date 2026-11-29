@@ -1,0 +1,1004 @@
+NAME                            IMAGE              COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+megashop-tecnologia-mongodb-1   mongo:7.0          "docker-entrypoint.sÔÇª"   mongodb   27 minutes ago   Up 27 minutes (healthy)   127.0.0.1:27018->27017/tcp
+megashop-tecnologia-redis-1     redis:7.2-alpine   "docker-entrypoint.sÔÇª"   redis     27 minutes ago   Up 15 minutes (healthy)   127.0.0.1:6380->6379/tcp
+
+=== Auditoría MongoDB ===
+clientes: 80
+comercios: 10
+productos: 100
+repartidores: 20
+pedidos: 150
+carritos: 50
+pagos: 120
+TOTAL: 530
+Auditor├¡a de referencias, importes, estados y fechas: OK.
+
+=== Reconstrucción de datos Redis ===
+Carritos reconstruidos: 50
+Estados reconstruidos: 60
+Productos del ranking: 55
+
+=== CRUD ===
+
+=== 1. Pedidos de un cliente ===
+[
+  {
+    codigo_pedido: 'PED-0001',
+    fecha_pedido: ISODate('2026-11-27T06:42:58.570Z'),
+    estado_actual: 'pendiente',
+    total: Decimal128('89.00')
+  },
+  {
+    codigo_pedido: 'PED-0081',
+    fecha_pedido: ISODate('2026-11-07T05:22:58.570Z'),
+    estado_actual: 'pendiente',
+    total: Decimal128('1969.00')
+  }
+]
+
+=== 2. Pedidos de los ├║ltimos 15 d├¡as ===
+[
+  {
+    codigo_pedido: 'PED-0001',
+    fecha_pedido: ISODate('2026-11-27T06:42:58.570Z'),
+    total: Decimal128('89.00')
+  },
+  {
+    codigo_pedido: 'PED-0031',
+    fecha_pedido: ISODate('2026-11-27T06:12:58.570Z'),
+    total: Decimal128('504.00')
+  },
+  {
+    codigo_pedido: 'PED-0061',
+    fecha_pedido: ISODate('2026-11-27T05:42:58.570Z'),
+    total: Decimal128('104.00')
+  },
+  {
+    codigo_pedido: 'PED-0091',
+    fecha_pedido: ISODate('2026-11-27T05:12:58.570Z'),
+    total: Decimal128('819.00')
+  },
+  {
+    codigo_pedido: 'PED-0121',
+    fecha_pedido: ISODate('2026-11-27T04:42:58.570Z'),
+    total: Decimal128('1929.00')
+  },
+  {
+    codigo_pedido: 'PED-0002',
+    fecha_pedido: ISODate('2026-11-26T06:41:58.570Z'),
+    total: Decimal128('5830.00')
+  },
+  {
+    codigo_pedido: 'PED-0032',
+    fecha_pedido: ISODate('2026-11-26T06:11:58.570Z'),
+    total: Decimal128('985.00')
+  },
+  {
+    codigo_pedido: 'PED-0062',
+    fecha_pedido: ISODate('2026-11-26T05:41:58.570Z'),
+    total: Decimal128('1265.00')
+  },
+  {
+    codigo_pedido: 'PED-0092',
+    fecha_pedido: ISODate('2026-11-26T05:11:58.570Z'),
+    total: Decimal128('1510.00')
+  },
+  {
+    codigo_pedido: 'PED-0122',
+    fecha_pedido: ISODate('2026-11-26T04:41:58.570Z'),
+    total: Decimal128('3260.00')
+  }
+]
+
+=== 3. Productos disponibles por precio ===
+[
+  {
+    sku: 'PROD-027',
+    nombre: 'Cargador USB-C ÔÇö Modelo T3',
+    precio: Decimal128('59.00'),
+    stock: 46
+  },
+  {
+    sku: 'PROD-004',
+    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T1',
+    precio: Decimal128('59.00'),
+    stock: 23
+  },
+  {
+    sku: 'PROD-037',
+    nombre: 'Cargador USB-C ÔÇö Modelo T4',
+    precio: Decimal128('64.00'),
+    stock: 56
+  },
+  {
+    sku: 'PROD-014',
+    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T2',
+    precio: Decimal128('64.00'),
+    stock: 33
+  },
+  {
+    sku: 'PROD-047',
+    nombre: 'Cargador USB-C ÔÇö Modelo T5',
+    precio: Decimal128('69.00'),
+    stock: 26
+  },
+  {
+    sku: 'PROD-024',
+    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T3',
+    precio: Decimal128('69.00'),
+    stock: 43
+  },
+  {
+    sku: 'PROD-057',
+    nombre: 'Cargador USB-C ÔÇö Modelo T6',
+    precio: Decimal128('74.00'),
+    stock: 36
+  },
+  {
+    sku: 'PROD-067',
+    nombre: 'Cargador USB-C ÔÇö Modelo T7',
+    precio: Decimal128('79.00'),
+    stock: 46
+  },
+  {
+    sku: 'PROD-044',
+    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T5',
+    precio: Decimal128('79.00'),
+    stock: 23
+  },
+  {
+    sku: 'PROD-054',
+    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T6',
+    precio: Decimal128('84.00'),
+    stock: 33
+  }
+]
+
+=== 4. Consulta de arrays con elemMatch ===
+[
+  {
+    codigo_pedido: 'PED-0002',
+    items: [
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e043'),
+        sku: 'PROD-004',
+        nombre: 'Mouse inal├ímbrico ÔÇö Modelo T1',
+        cantidad: 2,
+        precio_unitario: Decimal128('59.00')
+      },
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e04b'),
+        sku: 'PROD-012',
+        nombre: 'Laptop port├ítil ÔÇö Modelo T2',
+        cantidad: 3,
+        precio_unitario: Decimal128('1904.00')
+      }
+    ]
+  },
+  {
+    codigo_pedido: 'PED-0003',
+    items: [
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e046'),
+        sku: 'PROD-007',
+        nombre: 'Cargador USB-C ÔÇö Modelo T1',
+        cantidad: 3,
+        precio_unitario: Decimal128('49.00')
+      },
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e04f'),
+        sku: 'PROD-016',
+        nombre: 'Tel├®fono inteligente ÔÇö Modelo T2',
+        cantidad: 1,
+        precio_unitario: Decimal128('804.00')
+      },
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e058'),
+        sku: 'PROD-025',
+        nombre: 'Monitor LED ÔÇö Modelo T3',
+        cantidad: 2,
+        precio_unitario: Decimal128('509.00')
+      }
+    ]
+  },
+  {
+    codigo_pedido: 'PED-0005',
+    items: [
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e04e'),
+        sku: 'PROD-015',
+        nombre: 'Monitor LED ÔÇö Modelo T2',
+        cantidad: 2,
+        precio_unitario: Decimal128('504.00')
+      },
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e057'),
+        sku: 'PROD-024',
+        nombre: 'Mouse inal├ímbrico ÔÇö Modelo T3',
+        cantidad: 3,
+        precio_unitario: Decimal128('69.00')
+      }
+    ]
+  },
+  {
+    codigo_pedido: 'PED-0006',
+    items: [
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e052'),
+        sku: 'PROD-019',
+        nombre: 'Disco SSD externo ÔÇö Modelo T2',
+        cantidad: 3,
+        precio_unitario: Decimal128('284.00')
+      },
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e05b'),
+        sku: 'PROD-028',
+        nombre: 'Parlante port├ítil ÔÇö Modelo T3',
+        cantidad: 1,
+        precio_unitario: Decimal128('139.00')
+      },
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e064'),
+        sku: 'PROD-037',
+        nombre: 'Cargador USB-C ÔÇö Modelo T4',
+        cantidad: 2,
+        precio_unitario: Decimal128('64.00')
+      }
+    ]
+  },
+  {
+    codigo_pedido: 'PED-0008',
+    items: [
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e05a'),
+        sku: 'PROD-027',
+        nombre: 'Cargador USB-C ÔÇö Modelo T3',
+        cantidad: 2,
+        precio_unitario: Decimal128('59.00')
+      },
+      {
+        producto_id: ObjectId('6b0a77f218d1a5bd18e4e063'),
+        sku: 'PROD-036',
+        nombre: 'Tel├®fono inteligente ÔÇö Modelo T4',
+        cantidad: 3,
+        precio_unitario: Decimal128('814.00')
+      }
+    ]
+  }
+]
+
+=== 5. Direcciones mediante notaci├│n punto ===
+[
+  {
+    codigo_cliente: 'CLI-001',
+    direcciones: [
+      {
+        etiqueta: 'Principal',
+        calle: 'Calle de prueba 100',
+        distrito: 'Piura',
+        referencia: 'Referencia ficticia 100'
+      }
+    ]
+  },
+  {
+    codigo_cliente: 'CLI-007',
+    direcciones: [
+      {
+        etiqueta: 'Principal',
+        calle: 'Calle de prueba 106',
+        distrito: 'Piura',
+        referencia: 'Referencia ficticia 106'
+      }
+    ]
+  },
+  {
+    codigo_cliente: 'CLI-013',
+    direcciones: [
+      {
+        etiqueta: 'Principal',
+        calle: 'Calle de prueba 112',
+        distrito: 'Piura',
+        referencia: 'Referencia ficticia 112'
+      }
+    ]
+  },
+  {
+    codigo_cliente: 'CLI-019',
+    direcciones: [
+      {
+        etiqueta: 'Principal',
+        calle: 'Calle de prueba 118',
+        distrito: 'Piura',
+        referencia: 'Referencia ficticia 118'
+      }
+    ]
+  },
+  {
+    codigo_cliente: 'CLI-025',
+    direcciones: [
+      {
+        etiqueta: 'Principal',
+        calle: 'Calle de prueba 124',
+        distrito: 'Piura',
+        referencia: 'Referencia ficticia 124'
+      }
+    ]
+  }
+]
+
+=== 6. Agregaci├│n por estado ===
+[
+  {
+    _id: 'en_camino',
+    pedidos: 31,
+    total: Decimal128('54070.00')
+  },
+  {
+    _id: 'cancelado',
+    pedidos: 30,
+    total: Decimal128('46835.00')
+  },
+  {
+    _id: 'entregado',
+    pedidos: 30,
+    total: Decimal128('61090.00')
+  },
+  {
+    _id: 'pendiente',
+    pedidos: 30,
+    total: Decimal128('47745.00')
+  },
+  {
+    _id: 'preparando',
+    pedidos: 29,
+    total: Decimal128('63210.00')
+  }
+]
+
+=== 7. Inserci├│n, actualizaci├│n y eliminaci├│n controlada ===
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b0a7dfdc425e6acee85b2d3')
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: ObjectId('6b0a7dfdc425e6acee85b2d3'),
+  sku: 'DEMO-CRUD-001',
+  comercio_id: ObjectId('6b0a77f218d1a5bd18e4e037'),
+  nombre: 'Producto temporal de prueba',
+  categoria: 'Audio',
+  precio: Decimal128('89.00'),
+  stock: 8,
+  estado: 'disponible',
+  especificaciones: {
+    conexion: 'Bluetooth'
+  },
+  tags: [
+    'catalogo',
+    'Audio',
+    'demostracion'
+  ],
+  fecha_actualizacion: ISODate('2026-11-28T07:08:45.666Z')
+}
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+=== 8. Rechazo de stock inv├ílido ===
+Validaci├│n rechazada correctamente. C├│digo: 121
+
+=== 9. Rechazo de SKU duplicado ===
+Duplicado rechazado. C├│digo: 11000
+
+CRUD y validadores: comprobaciones completadas.
+
+=== Índices ESR ===
+
+=== ├ìndices existentes ===
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      codigo_pedido: 1
+    },
+    name: 'codigo_pedido_1',
+    unique: true
+  },
+  {
+    v: 2,
+    key: {
+      cliente_id: 1,
+      fecha_pedido: -1
+    },
+    name: 'cliente_id_1_fecha_pedido_-1'
+  },
+  {
+    v: 2,
+    key: {
+      fecha_pedido: -1
+    },
+    name: 'fecha_pedido_-1'
+  },
+  {
+    v: 2,
+    key: {
+      estado_actual: 1,
+      total: -1,
+      fecha_pedido: 1
+    },
+    name: 'esr_pedidos'
+  }
+]
+
+=== Escaneo natural forzado ===
+{
+  plan: {
+    stage: 'SORT',
+    sortPattern: {
+      total: -1
+    },
+    memLimit: 104857600,
+    type: 'simple',
+    inputStage: {
+      stage: 'COLLSCAN',
+      filter: {
+        '$and': [
+          {
+            estado_actual: {
+              '$eq': 'entregado'
+            }
+          },
+          {
+            fecha_pedido: {
+              '$lt': ISODate('2026-11-28T07:08:47.572Z')
+            }
+          },
+          {
+            fecha_pedido: {
+              '$gte': ISODate('2026-10-29T07:08:47.572Z')
+            }
+          }
+        ]
+      },
+      direction: 'forward'
+    }
+  },
+  nReturned: 30,
+  totalDocsExamined: 150,
+  totalKeysExamined: 0,
+  executionTimeMillis: 0
+}
+
+=== ├ìndice ESR forzado ===
+{
+  plan: {
+    stage: 'FETCH',
+    inputStage: {
+      stage: 'IXSCAN',
+      keyPattern: {
+        estado_actual: 1,
+        total: -1,
+        fecha_pedido: 1
+      },
+      indexName: 'esr_pedidos',
+      isMultiKey: false,
+      multiKeyPaths: {
+        estado_actual: [],
+        total: [],
+        fecha_pedido: []
+      },
+      isUnique: false,
+      isSparse: false,
+      isPartial: false,
+      indexVersion: 2,
+      direction: 'forward',
+      indexBounds: {
+        estado_actual: [
+          '["entregado", "entregado"]'
+        ],
+        total: [
+          '[MaxKey, MinKey]'
+        ],
+        fecha_pedido: [
+          '[new Date(1793257727572), new Date(1795849727572))'
+        ]
+      }
+    }
+  },
+  nReturned: 30,
+  totalDocsExamined: 30,
+  totalKeysExamined: 31,
+  executionTimeMillis: 0
+}
+
+=== Plan elegido libremente por MongoDB ===
+{
+  plan: {
+    stage: 'FETCH',
+    inputStage: {
+      stage: 'IXSCAN',
+      keyPattern: {
+        estado_actual: 1,
+        total: -1,
+        fecha_pedido: 1
+      },
+      indexName: 'esr_pedidos',
+      isMultiKey: false,
+      multiKeyPaths: {
+        estado_actual: [],
+        total: [],
+        fecha_pedido: []
+      },
+      isUnique: false,
+      isSparse: false,
+      isPartial: false,
+      indexVersion: 2,
+      direction: 'forward',
+      indexBounds: {
+        estado_actual: [
+          '["entregado", "entregado"]'
+        ],
+        total: [
+          '[MaxKey, MinKey]'
+        ],
+        fecha_pedido: [
+          '[new Date(1793257727572), new Date(1795849727572))'
+        ]
+      }
+    }
+  },
+  nReturned: 30,
+  totalDocsExamined: 30,
+  totalKeysExamined: 31,
+  executionTimeMillis: 0
+}
+Tama├▒o de ├¡ndices en bytes: 118784
+Interpretar los resultados reales; no asumir una latencia fija.
+
+=== Agregaciones ===
+
+=== TOP 5 productos vendidos en pedidos entregados ===
+[
+  {
+    _id: 'PROD-049',
+    nombre: 'Disco SSD externo ÔÇö Modelo T5',
+    unidades: 5,
+    ingresos: Decimal128('1495.00')
+  },
+  {
+    _id: 'PROD-031',
+    nombre: 'Aud├¡fonos Bluetooth ÔÇö Modelo T4',
+    unidades: 4,
+    ingresos: Decimal128('416.00')
+  },
+  {
+    _id: 'PROD-059',
+    nombre: 'Disco SSD externo ÔÇö Modelo T6',
+    unidades: 4,
+    ingresos: Decimal128('1216.00')
+  },
+  {
+    _id: 'PROD-004',
+    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T1',
+    unidades: 3,
+    ingresos: Decimal128('177.00')
+  },
+  {
+    _id: 'PROD-005',
+    nombre: 'Monitor LED ÔÇö Modelo T1',
+    unidades: 3,
+    ingresos: Decimal128('1497.00')
+  }
+]
+
+=== Facturaci├│n entregada y ticket promedio por distrito ===
+[
+  {
+    _id: 'Veintis├®is de Octubre',
+    pedidos: 6,
+    ingresos: Decimal128('15457.00'),
+    ticket_promedio: Decimal128('2576.166666666666666666666666666667')
+  },
+  {
+    _id: 'Castilla',
+    pedidos: 5,
+    ingresos: Decimal128('14728.00'),
+    ticket_promedio: Decimal128('2945.60')
+  },
+  {
+    _id: 'La Uni├│n',
+    pedidos: 4,
+    ingresos: Decimal128('10798.00'),
+    ticket_promedio: Decimal128('2699.50')
+  },
+  {
+    _id: 'La Arena',
+    pedidos: 4,
+    ingresos: Decimal128('9198.00'),
+    ticket_promedio: Decimal128('2299.50')
+  },
+  {
+    _id: 'Piura',
+    pedidos: 5,
+    ingresos: Decimal128('5850.00'),
+    ticket_promedio: Decimal128('1170.00')
+  },
+  {
+    _id: 'Catacaos',
+    pedidos: 6,
+    ingresos: Decimal128('5059.00'),
+    ticket_promedio: Decimal128('843.1666666666666666666666666666667')
+  }
+]
+
+=== Cat├ílogo y comercios mediante lookup ===
+[
+  {
+    sku: 'PROD-092',
+    nombre: 'Laptop port├ítil ÔÇö Modelo T10',
+    precio: Decimal128('1944.00'),
+    comercio: 'Tienda tecnol├│gica de prueba 2'
+  },
+  {
+    sku: 'PROD-082',
+    nombre: 'Laptop port├ítil ÔÇö Modelo T9',
+    precio: Decimal128('1939.00'),
+    comercio: 'Tienda tecnol├│gica de prueba 1'
+  },
+  {
+    sku: 'PROD-072',
+    nombre: 'Laptop port├ítil ÔÇö Modelo T8',
+    precio: Decimal128('1934.00'),
+    comercio: 'Tienda tecnol├│gica de prueba 10'
+  },
+  {
+    sku: 'PROD-062',
+    nombre: 'Laptop port├ítil ÔÇö Modelo T7',
+    precio: Decimal128('1929.00'),
+    comercio: 'Tienda tecnol├│gica de prueba 9'
+  },
+  {
+    sku: 'PROD-042',
+    nombre: 'Laptop port├ítil ÔÇö Modelo T5',
+    precio: Decimal128('1919.00'),
+    comercio: 'Tienda tecnol├│gica de prueba 7'
+  }
+]
+
+=== Pagos agrupados por m├®todo y estado ===
+[
+  {
+    _id: {
+      metodo: 'Tarjeta',
+      estado: 'pagado'
+    },
+    cantidad: 22,
+    importe: Decimal128('54766.00')
+  },
+  {
+    _id: {
+      metodo: 'Yape',
+      estado: 'pagado'
+    },
+    cantidad: 22,
+    importe: Decimal128('45546.00')
+  },
+  {
+    _id: {
+      metodo: 'Plin',
+      estado: 'pagado'
+    },
+    cantidad: 23,
+    importe: Decimal128('41649.00')
+  },
+  {
+    _id: {
+      metodo: 'Efectivo',
+      estado: 'pagado'
+    },
+    cantidad: 23,
+    importe: Decimal128('36409.00')
+  },
+  {
+    _id: {
+      metodo: 'Plin',
+      estado: 'reembolsado'
+    },
+    cantidad: 7,
+    importe: Decimal128('17845.00')
+  },
+  {
+    _id: {
+      metodo: 'Efectivo',
+      estado: 'reembolsado'
+    },
+    cantidad: 7,
+    importe: Decimal128('14356.00')
+  },
+  {
+    _id: {
+      metodo: 'Tarjeta',
+      estado: 'reembolsado'
+    },
+    cantidad: 8,
+    importe: Decimal128('8245.00')
+  },
+  {
+    _id: {
+      metodo: 'Yape',
+      estado: 'reembolsado'
+    },
+    cantidad: 8,
+    importe: Decimal128('6389.00')
+  }
+]
+
+=== Redis ===
+=== Sesion temporal ===
+OK
+{"cliente":"CLI-001","rol":"CLIENTE"}
+1800
+1
+-2
+=== Carrito Hash: actualizaciones atomicas ===
+0
+2
+1
+3
+PROD-001
+3
+PROD-002
+1
+2
+1
+PROD-001
+3
+7200
+1
+=== Ranking didactico independiente ===
+0
+3
+1
+16
+PROD-001
+16
+PROD-002
+15
+PROD-003
+8
+1
+=== Cola FIFO de notificaciones ===
+0
+1
+2
+1
+Pedido registrado
+Pedido en preparacion
+=== Ciclo de vida de una clave de prueba ===
+OK
+300
+1
+600
+1
+-1
+1
+300
+1
+-2
+=== Administracion sin KEYS ===
+PONG
+113
+28
+carrito:CLI-050
+carrito:CLI-048
+carrito:CLI-041
+carrito:CLI-027
+carrito:CLI-042
+carrito:CLI-045
+carrito:CLI-029
+carrito:CLI-005
+carrito:CLI-030
+carrito:CLI-024
+carrito:CLI-015
+carrito:CLI-017
+
+=== Expiración natural de una clave ===
+OK
+TTL inicial:
+4
+Expiración natural: OK
+TTL final: -2
+
+=== Cache-Aside ===
+CACHE MISS
+Datos recuperados de MongoDB y almacenados en Redis.
+Tiempo completo de la operaci├│n: 1464 ms
+CACHE HIT - 295 ms
+Lecturas MongoDB en las primeras dos solicitudes: 1
+TTL restante:
+299
+CACHE MISS
+Datos recuperados de MongoDB y almacenados en Redis.
+Tiempo completo de la operaci├│n: 1402 ms
+Invalidaci├│n y actualizaci├│n del cat├ílogo: OK
+CACHE MISS
+Datos recuperados de MongoDB y almacenados en Redis.
+Tiempo completo de la operaci├│n: 1915 ms
+Cat├ílogo restaurado:
+
+[32;1msku     [0m[32;1m nombre                         [0m[32;1m precio[0m[32;1m stock[0m
+[32;1m---     [0m [32;1m------                         [0m [32;1m------[0m [32;1m-----[0m
+PROD-001 Aud├¡fonos Bluetooth ÔÇö Modelo T1 89.00     20
+PROD-011 Aud├¡fonos Bluetooth ÔÇö Modelo T2 94.00     30
+PROD-021 Aud├¡fonos Bluetooth ÔÇö Modelo T3 99.00     40
+PROD-031 Aud├¡fonos Bluetooth ÔÇö Modelo T4 104.00    50
+PROD-041 Aud├¡fonos Bluetooth ÔÇö Modelo T5 109.00    20
+PROD-061 Aud├¡fonos Bluetooth ÔÇö Modelo T7 119.00    40
+PROD-071 Aud├¡fonos Bluetooth ÔÇö Modelo T8 124.00    50
+PROD-008 Parlante port├ítil ÔÇö Modelo T1   129.00    27
+PROD-081 Aud├¡fonos Bluetooth ÔÇö Modelo T9 129.00    20
+PROD-018 Parlante port├ítil ÔÇö Modelo T2   134.00    37
+PROD-028 Parlante port├ítil ÔÇö Modelo T3   139.00    47
+PROD-038 Parlante port├ítil ÔÇö Modelo T4   144.00    57
+PROD-048 Parlante port├ítil ÔÇö Modelo T5   149.00    27
+PROD-058 Parlante port├ítil ÔÇö Modelo T6   154.00    37
+PROD-088 Parlante port├ítil ÔÇö Modelo T9   169.00    27
+PROD-098 Parlante port├ítil ÔÇö Modelo T10  174.00    37
+
+Lecturas totales a MongoDB: 3
+Los tiempos incluyen Docker y arranque de CLI.
+
+=== Auditor├¡a integrada ===
+Comparaciones correctas: 409
+TTL carrito: 7177
+TTL ranking: 3577
+Coherencia MongoDB - Redis: OK
+
+=== Persistencia ===
+Background saving started
+├Ültimo guardado:
+1795849749
+# Persistence
+loading:0
+async_loading:0
+current_cow_peak:0
+current_cow_size:0
+current_cow_size_age:0
+current_fork_perc:0.00
+current_save_keys_processed:0
+current_save_keys_total:0
+rdb_changes_since_last_save:0
+rdb_bgsave_in_progress:0
+rdb_last_save_time:1795849749
+rdb_last_bgsave_status:ok
+rdb_last_bgsave_time_sec:0
+rdb_current_bgsave_time_sec:-1
+rdb_saves:3
+rdb_last_cow_size:778240
+rdb_last_load_keys_expired:0
+rdb_last_load_keys_loaded:0
+aof_enabled:1
+aof_rewrite_in_progress:0
+aof_rewrite_scheduled:0
+aof_last_rewrite_time_sec:-1
+aof_current_rewrite_time_sec:-1
+aof_last_bgrewrite_status:ok
+aof_rewrites:0
+aof_rewrites_consecutive_failures:0
+aof_last_write_status:ok
+aof_last_cow_size:0
+module_fork_in_progress:0
+module_fork_last_cow_size:0
+aof_current_size:100644
+aof_base_size:89
+aof_pending_rewrite:0
+aof_buffer_length:0
+aof_pending_bio_fsync:0
+aof_delayed_fsync:0
+Reiniciando ├║nicamente Redis de MegaShop...
+ Container megashop-tecnologia-redis-1 Restarting 
+ Container megashop-tecnologia-redis-1 Started 
+Clave recuperada: megashop-persistencia-25ae20bf66cd427d8e09c5dbcb58c716
+Carrito recuperado:
+PROD-077
+3
+total 16K    
+drwx------    2 redis    redis       4.0K Nov 28 06:41 appendonlydir
+-rw-------    1 redis    redis      10.0K Nov 28 07:09 dump.rdb
+# Memory
+used_memory:1049848
+used_memory_human:1.00M
+used_memory_rss:8581120
+used_memory_rss_human:8.18M
+used_memory_peak:1049848
+used_memory_peak_human:1.00M
+used_memory_peak_perc:100.01%
+used_memory_overhead:875920
+used_memory_startup:866320
+used_memory_dataset:173928
+used_memory_dataset_perc:94.77%
+allocator_allocated:1389216
+allocator_active:1495040
+allocator_resident:5079040
+total_system_memory:8283394048
+total_system_memory_human:7.71G
+used_memory_lua:32768
+used_memory_vm_eval:32768
+used_memory_lua_human:32.00K
+used_memory_scripts_eval:0
+number_of_cached_scripts:0
+number_of_functions:0
+number_of_libraries:0
+used_memory_vm_functions:33792
+used_memory_vm_total:66560
+used_memory_vm_total_human:65.00K
+used_memory_functions:184
+used_memory_scripts:184
+used_memory_scripts_human:184B
+maxmemory:134217728
+maxmemory_human:128.00M
+maxmemory_policy:noeviction
+allocator_frag_ratio:1.08
+allocator_frag_bytes:105824
+allocator_rss_ratio:3.40
+allocator_rss_bytes:3584000
+rss_overhead_ratio:1.69
+rss_overhead_bytes:3502080
+mem_fragmentation_ratio:8.48
+mem_fragmentation_bytes:7569656
+mem_not_counted_for_evict:8
+mem_replication_backlog:0
+mem_total_replication_buffers:0
+mem_clients_slaves:0
+mem_clients_normal:0
+mem_cluster_links:0
+mem_aof_buffer:8
+mem_allocator:jemalloc-5.3.0
+active_defrag_running:0
+lazyfree_pending_objects:0
+lazyfreed_objects:0
+Persistencia despu├®s de reinicio ordenado: OK
+
+=== Auditor├¡a final ===
+clientes: 80
+comercios: 10
+productos: 100
+repartidores: 20
+pedidos: 150
+carritos: 50
+pagos: 120
+TOTAL: 530
+Auditor├¡a de referencias, importes, estados y fechas: OK.
+Comparaciones correctas: 409
+TTL carrito: 7169
+TTL ranking: 3568
+Coherencia MongoDB - Redis: OK
+Pruebas ejecutadas sin excepciones.

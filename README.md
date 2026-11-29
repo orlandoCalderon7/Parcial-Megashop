@@ -1,0 +1,515 @@
+# MEGASHOP TECNOLOGÍA
+
+## Evaluación parcial — Bases de Datos no Relacionales
+
+**Institución:** Zegel
+**Docente:** Félix Rafael Contreras Martínez
+**Periodo:** 2026-II
+**Grupo:** 05
+**Integrantes:** Calderon Agip Jose Orlando, Pomacarhua Alberco Hilda Lisbet, Querevalu Puescas Elmer David
+
+## Índice
+
+1. Análisis del caso
+2. Objetivos y arquitectura
+3. Entidades y patrones de acceso
+4. Diccionario de datos
+5. Validación e índices
+6. Modelo Redis
+7. Consultas implementadas
+8. Cache-Aside y persistencia
+9. Comparación tecnológica
+10. Instalación y ejecución
+11. Pruebas y evidencias
+12. Conclusiones
+
+## 1. Análisis del caso
+
+MegaShop es una propuesta académica de comercio electrónico
+y delivery de productos tecnológicos en Piura.
+
+El uso de hojas de cálculo dificulta mantener identificadores únicos,
+relacionar clientes con pedidos y recuperar información rápidamente.
+
+La solución utiliza persistencia políglota mediante MongoDB y Redis.
+
+Todos los datos del laboratorio son ficticios. Los importes se
+expresan en soles peruanos.
+
+## 2. Objetivos y arquitectura
+
+### Objetivo general
+
+Diseñar una solución NoSQL que permita organizar, consultar
+y mantener información comercial, complementada con una capa
+en memoria para operaciones temporales de acceso frecuente.
+
+### Objetivos específicos
+
+- Evitar duplicidad mediante identificadores e índices únicos.
+- Validar estructuras BSON.
+- Consultar pedidos mediante operadores nativos e índices.
+- Generar reportes mediante Aggregation Pipeline.
+- Recuperar estados y carritos mediante Redis.
+- Demostrar expiración, caché y persistencia.
+
+```mermaid
+flowchart TD
+    A[Scripts del laboratorio] --> B{Consultar Redis}
+    B -->|Cache Hit| C[Respuesta en memoria]
+    B -->|Cache Miss| D[MongoDB]
+    D --> E[Guardar resultado con TTL]
+    E --> C
+    D --> F[Datos maestros y pedidos]
+    B --> G[RDB y AOF]
+```
+
+MongoDB es la fuente definitiva. Redis conserva representaciones
+derivadas y estados de corta duración.
+
+Los scripts coordinan ambos motores. No existe una API ni una
+sincronización automática en segundo plano.
+
+## 3. Entidades y patrones de acceso
+
+| Colección | Documentos iniciales | Finalidad |
+|---|---:|---|
+| clientes | 80 | Perfiles y direcciones |
+| comercios | 10 | Tiendas afiliadas |
+| productos | 100 | Catálogo e inventario |
+| repartidores | 20 | Recursos de distribución |
+| pedidos | 150 | Órdenes e historial de estados |
+| carritos | 50 | Carritos activos recuperables |
+| pagos | 120 | Transacciones y reembolsos |
+| Total | 530 | Dataset inicial |
+
+Se incluyen comercios, pedidos y productos, más cuatro
+colecciones adicionales con responsabilidades diferenciadas.
+
+### Relaciones
+
+- Cliente 1:N pedidos mediante ObjectId.
+- Comercio 1:N productos mediante ObjectId.
+- Pedido 1:N ítems embebidos.
+- Pedido 1:N eventos de estado embebidos.
+- Repartidor 1:N pedidos mediante ObjectId.
+- Cliente 1:0..1 carrito activo.
+- Pedido 1:0..1 pago en el modelo simplificado.
+
+El historial embebido está acotado por el flujo de estados.
+No se emplea un array de crecimiento ilimitado.
+
+Los ítems conservan nombre y precio histórico. Esta duplicación
+es deliberada y evita alterar pedidos anteriores cuando cambia
+el catálogo.
+
+### Patrones de acceso
+
+| Necesidad | Diseño |
+|---|---|
+| Pedidos de un cliente | Índice cliente_id y fecha_pedido |
+| Pedidos por periodo | Índice fecha_pedido |
+| Pedidos por estado, importe y fecha | Índice ESR |
+| Consulta por SKU | Índice único |
+| Catálogo disponible | Índice categoría, estado y precio |
+| Carrito activo | Hash de Redis por código de cliente |
+| Ranking | Sorted Set generado desde pedidos entregados |
+
+## 4. Diccionario de datos
+
+Todas las colecciones poseen _id de tipo ObjectId.
+
+| Colección | Campos principales y tipos BSON |
+|---|---|
+| clientes | codigo_cliente, nombre, email, telefono: String; direcciones: Array de Object; fecha_registro: Date; activo: Boolean |
+| comercios | codigo_comercio, nombre: String; direccion: Object; activo: Boolean |
+| productos | sku, nombre, categoria, estado: String; comercio_id: ObjectId; precio: Decimal128; stock: Int32; especificaciones: Object; tags: Array de String; fecha_actualizacion: Date |
+| repartidores | codigo_repartidor, nombre, telefono, vehiculo, zona: String; disponible: Boolean |
+| pedidos | codigo_pedido, estado_actual: String; cliente_id: ObjectId; repartidor_id: ObjectId o Null; fecha_pedido y fecha_actualizacion: Date; direccion_entrega: Object; items e historial_estados: Array de Object; total: Decimal128 |
+| carritos | cliente_id: ObjectId; items: Array de Object; subtotal: Decimal128; estado: String; ultima_actualizacion y expira_en: Date |
+| pagos | codigo_pago, metodo, estado: String; pedido_id: ObjectId; monto: Decimal128; fecha_pago: Date; fecha_reembolso: Date o Null |
+
+### Subdocumentos
+
+Dirección:
+
+```javascript
+{
+  etiqueta: "Principal",
+  calle: "Calle de prueba 100",
+  distrito: "Piura",
+  referencia: "Referencia ficticia 100"
+}
+```
+
+Ítem de pedido (ejemplo conceptual):
+
+```javascript
+{
+  producto_id: ObjectId(),
+  sku: "PROD-001",
+  nombre: "Audífonos Bluetooth",
+  cantidad: NumberInt(2),
+  precio_unitario: NumberDecimal("89.00")
+}
+```
+
+Evento del historial:
+
+```javascript
+{
+  estado: "preparando",
+  timestamp: new Date()
+}
+```
+
+Los esquemas BSON completos, restricciones y campos obligatorios
+se encuentran en mongodb/01_esquemas_validacion.js.
+
+## 5. Validación e índices
+
+Se utilizan validadores JSON Schema con nivel estricto y acción
+de rechazo. Se comprueban tipos, campos obligatorios, estados
+permitidos, cantidades positivas y montos no negativos.
+
+Los validadores no garantizan por sí solos integridad referencial
+entre colecciones ni igualdad entre totales calculados.
+Por ello se incorpora una auditoría de referencias e importes.
+
+### Regla ESR
+
+Índice principal:
+
+```javascript
+{ estado_actual: 1, total: -1, fecha_pedido: 1 }
+```
+
+- Equality: estado_actual.
+- Sort: total descendente.
+- Range: fecha_pedido.
+
+El laboratorio compara un escaneo natural forzado, el índice
+forzado y el plan elegido libremente por MongoDB.
+
+Las métricas son nReturned, totalDocsExamined,
+totalKeysExamined y executionTimeMillis.
+
+Los índices implican costo de almacenamiento y mantenimiento.
+No se crean para campos sin patrones de acceso definidos.
+
+Los importes se calculan inicialmente en céntimos enteros
+y se almacenan con Decimal128 para evitar errores monetarios
+de punto flotante durante la suma.
+
+## 6. Modelo Redis
+
+| Clave | Tipo | Datos | TTL |
+|---|---|---|---:|
+| sesion:demo-{cliente} | String | Identificador y rol ficticio | 1800 s |
+| carrito:{cliente} | Hash | SKU y cantidad | Hasta 7200 s |
+| pedido:estado:{pedido} | Hash | Estado, cliente y repartidor | 86400 s |
+| ranking:productos | Sorted Set | SKU y unidades vendidas | 3600 s |
+| cache:productos:audio | String JSON | Catálogo derivado | 300 s |
+| demo:notificaciones:{cliente} | List | Notificaciones FIFO | 3600 s |
+
+Los carritos persistentes de MongoDB tienen una retención de
+siete días. El TTL de Redis no elimina su respaldo documental.
+
+Las operaciones de modificación de carritos y rankings se
+demuestran con claves demo para no alterar los datos maestros.
+
+La reconstrucción de Redis se realiza mediante
+scripts/sincronizar_redis.ps1, que extrae datos de MongoDB.
+
+### Política de memoria
+
+Se configura maxmemory de 128 MB y noeviction.
+
+Se elige noeviction porque el laboratorio comparte caché y estados
+de pedidos. volatile-lru podría desalojar estados con TTL;
+allkeys-lru podría desalojar cualquier clave.
+
+En una arquitectura de producción podría separarse una instancia
+de caché de otra destinada a estados de negocio.
+
+Noeviction puede rechazar escrituras al llegar al límite.
+Se requiere monitoreo; no garantiza disponibilidad ilimitada.
+
+## 7. Consultas implementadas
+
+| Archivo | Contenido |
+|---|---|
+| mongodb/03_consultas_crud.js | Búsquedas, rango, filtros, proyecciones, agregación, inserción, actualización y eliminación controlada |
+| mongodb/04_indices_esr.js | Comparación de planes de ejecución |
+| mongodb/05_agregaciones.js | Ranking, ingresos, ticket promedio, comercios y pagos |
+| mongodb/06_auditoria_integridad.js | Conteos, referencias, importes, estados y fechas |
+| mongodb/08_actualizar_pedido.js | Actualización atómica de estado e historial |
+| redis/01_sesiones.redis | SET, GET, TTL, DEL |
+| redis/02_carritos.redis | HSET, HGETALL, HINCRBY, HDEL |
+| redis/03_rankings_notificaciones.redis | ZADD, ZINCRBY, ZREVRANGE, LPUSH, RPOP |
+| redis/04_ciclo_ttl.redis | EXPIRE, PERSIST, TTL, SCAN |
+
+La atomicidad de MongoDB se aplica a un documento individual.
+Las operaciones sobre MongoDB y Redis no constituyen una
+transacción distribuida.
+
+## 8. Cache-Aside y persistencia
+
+El script cache_aside.ps1 ejecuta una primera consulta sin caché,
+recupera el catálogo real desde MongoDB y almacena el resultado
+en Redis durante 300 segundos.
+
+La segunda consulta debe recuperar el mismo resultado sin
+consultar MongoDB.
+
+También modifica temporalmente un stock, invalida la clave,
+recupera el dato actualizado y restaura el stock inicial.
+
+Los tiempos incluyen el costo de Docker y del cliente de consola.
+No representan exclusivamente la latencia interna del motor.
+
+### Persistencia
+
+Redis utiliza:
+
+- RDB: snapshot con save 60 1.
+- AOF: registro de escrituras con appendonly yes.
+- appendfsync everysec.
+- Volumen nombrado montado en /data.
+
+El script de persistencia crea una clave temporal, solicita un
+snapshot, verifica AOF, reinicia Redis y comprueba la recuperación.
+
+Un reinicio ordenado no equivale a una prueba de corte eléctrico.
+La configuración reduce la ventana de pérdida, pero no garantiza
+pérdida cero frente a cualquier fallo.
+
+## 9. Comparación tecnológica
+
+| Modelo | Ventaja | Limitación | Aplicabilidad |
+|---|---|---|---|
+| Relacional | Integridad referencial, joins y transacciones | Adaptar esquemas y optimizar consultas complejas puede requerir más trabajo | Facturación y procesos relacionales |
+| MongoDB | Documentos flexibles, datos embebidos e índices | Integridad entre colecciones requiere diseño y control | Catálogo y pedidos |
+| Redis | Acceso rápido por clave y estructuras nativas | RAM limitada y necesidad de expiración y persistencia | Carritos, caché y sesiones |
+| Cassandra | Escrituras distribuidas y almacenamiento de gran escala | Requiere diseñar por patrones de consulta | Telemetría futura |
+| Neo4j | Consultas sobre relaciones y caminos | No es necesario para las operaciones básicas actuales | Recomendaciones y relaciones complejas |
+
+Una alternativa relacional separaría clientes, direcciones,
+pedidos, detalle_pedido y pagos en tablas con claves foráneas.
+
+La propuesta documental embebería aquellos datos requeridos juntos,
+manteniendo referencias para entidades independientes.
+
+La decisión no presupone que NoSQL sea siempre más rápido.
+El rendimiento depende del volumen, los índices, el hardware
+y las consultas reales.
+
+## 10. Instalación y ejecución
+
+Requisitos: Windows, PowerShell 7.3 o superior, Docker Desktop.
+
+Desde la raíz del proyecto:
+
+```powershell
+pwsh -File .\scripts\inicializar.ps1
+```
+
+Este comando crea .env con credenciales locales, inicia Docker,
+prepara esquemas, carga el dataset y reconstruye Redis.
+
+Los puertos son 27018 para MongoDB y 6380 para Redis.
+Estos puertos permiten evitar conflictos con otras instancias locales de MongoDB y Redis.
+
+Para iniciar posteriormente sin cargar otra vez:
+
+```powershell
+pwsh -File .\scripts\inicializar.ps1 -SoloArranque
+```
+
+Para ejecutar todas las pruebas:
+
+```powershell
+pwsh -File .\scripts\probar.ps1
+```
+
+Si los datos derivados de Redis expiran:
+
+```powershell
+pwsh -File .\scripts\sincronizar_redis.ps1
+```
+
+Para demostrar una transición real de pedido:
+
+```powershell
+pwsh -File .\scripts\actualizar_estado.ps1
+```
+
+Esta última operación cambia voluntariamente un pedido en preparación
+a en camino y reconstruye sus representaciones Redis.
+
+Para detener los servicios sin eliminar datos:
+
+```powershell
+docker compose down
+```
+
+No utilizar docker compose down -v.
+
+No volver a generar credenciales mientras se conserven
+volúmenes inicializados con las credenciales anteriores.
+
+### Consola MongoDB
+
+Desde PowerShell:
+
+```powershell
+docker compose exec mongodb sh -c 'exec mongosh -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin megashop_db'
+```
+
+Dentro de mongosh:
+
+```javascript
+show collections
+db.pedidos.countDocuments()
+```
+
+Salir mediante exit.
+
+### Consola Redis
+
+Desde PowerShell:
+
+```powershell
+docker compose exec redis redis-cli
+```
+
+Dentro de redis-cli:
+
+```redis
+PING
+SCAN 0 MATCH carrito:* COUNT 20
+HGETALL carrito:CLI-001
+TTL carrito:CLI-001
+ZREVRANGE ranking:productos 0 4 WITHSCORES
+```
+
+Salir mediante exit.
+
+MongoDB Compass puede conectarse a localhost:27018
+utilizando las credenciales locales de .env y autenticación admin.
+
+RedisInsight externo es opcional y puede conectarse a localhost:6380.
+No se requiere Redis Stack para las estructuras nativas utilizadas.
+
+## 11. Pruebas y evidencias
+
+Las pruebas funcionales fueron ejecutadas en Windows mediante
+PowerShell 7.7 y Docker Desktop el 28 de noviembre de 2026.
+
+### Resultados funcionales
+
+| Indicador | Resultado |
+|---|---|
+| Contenedores MongoDB y Redis | Healthy |
+| Colecciones MongoDB | 7 |
+| Documentos iniciales | 530 |
+| Integridad referencial del dataset | Correcta |
+| Coherencia de importes, estados y fechas | Correcta |
+| Consultas CRUD | Correctas |
+| Stock negativo | Rechazado: error 121 |
+| SKU duplicado | Rechazado: error 11000 |
+| Aggregation Pipeline | Correcto |
+| Operaciones nativas Redis | Correctas |
+| Cache-Aside e invalidación | Correctos |
+| Comparaciones MongoDB y Redis | 409 correctas |
+| Persistencia tras reinicio ordenado | Correcta |
+| Ejecución integral de probar.ps1 | Sin excepciones |
+
+### Evaluación del índice ESR
+
+| Métrica | COLLSCAN | IXSCAN |
+|---|---:|---:|
+| Documentos recuperados | 30 | 30 |
+| Documentos examinados | 150 | 30 |
+| Claves examinadas | 0 | 31 |
+| Ordenamiento adicional | Sí | No |
+| Tiempo de ejecución | 0 ms | 0 ms |
+
+El índice ESR redujo en 80% los documentos examinados.
+MongoDB seleccionó también el índice en el plan no forzado.
+
+Debido al tamaño del dataset, los tiempos registrados no
+demuestran una reducción de latencia interna de MongoDB.
+
+### Evaluación Cache-Aside
+
+| Indicador | Resultado |
+|---|---:|
+| Cache Miss | 1464 ms |
+| Cache Hit | 295 ms |
+| TTL configurado | 300 segundos |
+| TTL observado | 299 segundos |
+| Lecturas MongoDB para dos solicitudes | 1 |
+| Reducción de tiempo observada | 79.85% |
+
+La medición incluye Docker y el arranque de las consolas.
+Corresponde a una ejecución individual, no a un benchmark
+estadístico ni a la latencia interna de los motores.
+
+### Evaluación de Redis
+
+| Indicador | Resultado |
+|---|---|
+| Carritos reconstruidos | 50 |
+| Estados reconstruidos | 60 |
+| Productos en ranking | 55 |
+| RDB | 10 KB |
+| AOF registrado | 100644 bytes |
+| Memoria utilizada | Aproximadamente 1 MB |
+| Memoria máxima | 128 MB |
+| Política | noeviction |
+| Último snapshot | Correcto |
+| AOF habilitado | Sí |
+| Recuperación después del reinicio | Correcta |
+
+### Reproducibilidad
+
+El dataset contiene datos ficticios generados mediante patrones
+deterministas. Las distribuciones de estados, categorías y stock
+no pretenden representar estadísticas comerciales reales.
+
+La auditoría completa está diseñada para el dataset inicial
+de 530 documentos. Los carritos tienen una retención de siete
+días, por lo que el conteo puede disminuir después de ese periodo.
+
+Redis contiene estructuras temporales que pueden reconstruirse
+desde MongoDB mediante sincronizar_redis.ps1.
+
+Para una nueva evaluación después del vencimiento de los carritos,
+utilizar una instancia de laboratorio nueva e independiente.
+
+La auditoría carga el dataset académico en memoria. En producción
+se requerirían mecanismos de procesamiento por lotes.
+
+Las capturas deben corresponder a ejecuciones reales y guardarse
+en la carpeta evidencias/. El registro de ejecución se encuentra en [pruebas_funcionales.txt](evidencias/pruebas_funcionales.txt).
+
+## 12. Conclusiones
+
+La propuesta integra almacenamiento documental y estructuras
+en memoria, aplicando validación, indexación, atomicidad,
+agregaciones, expiración y persistencia.
+
+El cumplimiento definitivo debe corroborarse mediante las pruebas
+locales, evidencias y sustentación técnica.
+
+## Referencias académicas
+
+- Contreras Martínez, F. R. Bases de Datos no Relacionales:
+  Bloque 1, ciclo 2026-II. Sesiones 1 a 10. Zegel.
+- Zegel. Rúbrica de evaluación parcial de Bases de Datos
+  no Relacionales.
+- Indicaciones de la sesión 8 proporcionadas mediante transcripción.
+
+Los manuales oficiales de MongoDB y Redis pueden utilizarse
+como apoyo complementario.

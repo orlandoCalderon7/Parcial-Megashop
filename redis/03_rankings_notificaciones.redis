@@ -1,0 +1,15 @@
+ECHO "=== Ranking didactico independiente ==="
+DEL demo:ranking:productos
+ZADD demo:ranking:productos 10 PROD-001 15 PROD-002 8 PROD-003
+EXPIRE demo:ranking:productos 3600
+ZINCRBY demo:ranking:productos 6 PROD-001
+ZREVRANGE demo:ranking:productos 0 2 WITHSCORES
+DEL demo:ranking:productos
+
+ECHO "=== Cola FIFO de notificaciones ==="
+DEL demo:notificaciones:CLI-001
+LPUSH demo:notificaciones:CLI-001 "Pedido registrado"
+LPUSH demo:notificaciones:CLI-001 "Pedido en preparacion"
+EXPIRE demo:notificaciones:CLI-001 3600
+RPOP demo:notificaciones:CLI-001
+RPOP demo:notificaciones:CLI-001

@@ -1,0 +1,11 @@
+ECHO "=== Carrito Hash: actualizaciones atomicas ==="
+DEL demo:carrito:CLI-001
+HSET demo:carrito:CLI-001 PROD-001 2 PROD-002 1
+EXPIRE demo:carrito:CLI-001 7200
+HINCRBY demo:carrito:CLI-001 PROD-001 1
+HGETALL demo:carrito:CLI-001
+HLEN demo:carrito:CLI-001
+HDEL demo:carrito:CLI-001 PROD-002
+HGETALL demo:carrito:CLI-001
+TTL demo:carrito:CLI-001
+DEL demo:carrito:CLI-001

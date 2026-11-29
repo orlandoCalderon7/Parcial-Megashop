@@ -1,0 +1,6 @@
+ECHO "=== Sesion temporal ==="
+SET demo:sesion:CLI-001 '{"cliente":"CLI-001","rol":"CLIENTE"}' EX 1800
+GET demo:sesion:CLI-001
+TTL demo:sesion:CLI-001
+DEL demo:sesion:CLI-001
+TTL demo:sesion:CLI-001

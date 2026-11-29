@@ -1,0 +1,16 @@
+ECHO "=== Ciclo de vida de una clave de prueba ==="
+SET demo:ttl "Dato temporal" EX 300
+TTL demo:ttl
+EXPIRE demo:ttl 600
+TTL demo:ttl
+PERSIST demo:ttl
+TTL demo:ttl
+EXPIRE demo:ttl 300
+TTL demo:ttl
+DEL demo:ttl
+TTL demo:ttl
+
+ECHO "=== Administracion sin KEYS ==="
+PING
+DBSIZE
+SCAN 0 MATCH carrito:* COUNT 20
