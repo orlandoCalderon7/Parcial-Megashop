@@ -254,6 +254,7 @@ Las operaciones sobre MongoDB y Redis no constituyen una
 transacción distribuida.
 
 **1. Pedidos de un cliente (ordenado por fecha descendiente).**
+
 const cliente = db.clientes.findOne({ codigo_cliente: "CLI-001" });
 db.pedidos.find(
   { cliente_id: cliente._id },
