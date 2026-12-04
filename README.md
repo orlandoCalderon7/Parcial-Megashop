@@ -253,6 +253,13 @@ La atomicidad de MongoDB se aplica a un documento individual.
 Las operaciones sobre MongoDB y Redis no constituyen una
 transacción distribuida.
 
+**1. Pedidos de un cliente (ordenado por fecha descendiente).**
+const cliente = db.clientes.findOne({ codigo_cliente: "CLI-001" });
+db.pedidos.find(
+  { cliente_id: cliente._id },
+  { _id: 0, codigo_pedido: 1, fecha_pedido: 1, total: 1, estado_actual: 1 }
+).sort({ fecha_pedido: -1 }).toArray();
+
 ## 8. Cache-Aside y persistencia
 
 El script cache_aside.ps1 ejecuta una primera consulta sin caché,

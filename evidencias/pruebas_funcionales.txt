@@ -1,8 +1,8 @@
 NAME                            IMAGE              COMMAND                  SERVICE   CREATED          STATUS                    PORTS
-megashop-tecnologia-mongodb-1   mongo:7.0          "docker-entrypoint.sÔÇª"   mongodb   27 minutes ago   Up 27 minutes (healthy)   127.0.0.1:27018->27017/tcp
-megashop-tecnologia-redis-1     redis:7.2-alpine   "docker-entrypoint.sÔÇª"   redis     27 minutes ago   Up 15 minutes (healthy)   127.0.0.1:6380->6379/tcp
+megashop-tecnologia-mongodb-1   mongo:7.0          "docker-entrypoint.s…"   mongodb   27 minutes ago   Up 27 minutes (healthy)   127.0.0.1:27018->27017/tcp
+megashop-tecnologia-redis-1     redis:7.2-alpine   "docker-entrypoint.s…"   redis     27 minutes ago   Up 15 minutes (healthy)   127.0.0.1:6380->6379/tcp
 
-=== Auditoría MongoDB ===
+=== Auditor�a MongoDB ===
 clientes: 80
 comercios: 10
 productos: 100
@@ -11,9 +11,9 @@ pedidos: 150
 carritos: 50
 pagos: 120
 TOTAL: 530
-Auditor├¡a de referencias, importes, estados y fechas: OK.
+Auditoría de referencias, importes, estados y fechas: OK.
 
-=== Reconstrucción de datos Redis ===
+=== Reconstrucci�n de datos Redis ===
 Carritos reconstruidos: 50
 Estados reconstruidos: 60
 Productos del ranking: 55
@@ -36,7 +36,7 @@ Productos del ranking: 55
   }
 ]
 
-=== 2. Pedidos de los ├║ltimos 15 d├¡as ===
+=== 2. Pedidos de los últimos 15 días ===
 [
   {
     codigo_pedido: 'PED-0001',
@@ -94,61 +94,61 @@ Productos del ranking: 55
 [
   {
     sku: 'PROD-027',
-    nombre: 'Cargador USB-C ÔÇö Modelo T3',
+    nombre: 'Cargador USB-C — Modelo T3',
     precio: Decimal128('59.00'),
     stock: 46
   },
   {
     sku: 'PROD-004',
-    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T1',
+    nombre: 'Mouse inalámbrico — Modelo T1',
     precio: Decimal128('59.00'),
     stock: 23
   },
   {
     sku: 'PROD-037',
-    nombre: 'Cargador USB-C ÔÇö Modelo T4',
+    nombre: 'Cargador USB-C — Modelo T4',
     precio: Decimal128('64.00'),
     stock: 56
   },
   {
     sku: 'PROD-014',
-    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T2',
+    nombre: 'Mouse inalámbrico — Modelo T2',
     precio: Decimal128('64.00'),
     stock: 33
   },
   {
     sku: 'PROD-047',
-    nombre: 'Cargador USB-C ÔÇö Modelo T5',
+    nombre: 'Cargador USB-C — Modelo T5',
     precio: Decimal128('69.00'),
     stock: 26
   },
   {
     sku: 'PROD-024',
-    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T3',
+    nombre: 'Mouse inalámbrico — Modelo T3',
     precio: Decimal128('69.00'),
     stock: 43
   },
   {
     sku: 'PROD-057',
-    nombre: 'Cargador USB-C ÔÇö Modelo T6',
+    nombre: 'Cargador USB-C — Modelo T6',
     precio: Decimal128('74.00'),
     stock: 36
   },
   {
     sku: 'PROD-067',
-    nombre: 'Cargador USB-C ÔÇö Modelo T7',
+    nombre: 'Cargador USB-C — Modelo T7',
     precio: Decimal128('79.00'),
     stock: 46
   },
   {
     sku: 'PROD-044',
-    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T5',
+    nombre: 'Mouse inalámbrico — Modelo T5',
     precio: Decimal128('79.00'),
     stock: 23
   },
   {
     sku: 'PROD-054',
-    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T6',
+    nombre: 'Mouse inalámbrico — Modelo T6',
     precio: Decimal128('84.00'),
     stock: 33
   }
@@ -162,14 +162,14 @@ Productos del ranking: 55
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e043'),
         sku: 'PROD-004',
-        nombre: 'Mouse inal├ímbrico ÔÇö Modelo T1',
+        nombre: 'Mouse inalámbrico — Modelo T1',
         cantidad: 2,
         precio_unitario: Decimal128('59.00')
       },
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e04b'),
         sku: 'PROD-012',
-        nombre: 'Laptop port├ítil ÔÇö Modelo T2',
+        nombre: 'Laptop portátil — Modelo T2',
         cantidad: 3,
         precio_unitario: Decimal128('1904.00')
       }
@@ -181,21 +181,21 @@ Productos del ranking: 55
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e046'),
         sku: 'PROD-007',
-        nombre: 'Cargador USB-C ÔÇö Modelo T1',
+        nombre: 'Cargador USB-C — Modelo T1',
         cantidad: 3,
         precio_unitario: Decimal128('49.00')
       },
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e04f'),
         sku: 'PROD-016',
-        nombre: 'Tel├®fono inteligente ÔÇö Modelo T2',
+        nombre: 'Teléfono inteligente — Modelo T2',
         cantidad: 1,
         precio_unitario: Decimal128('804.00')
       },
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e058'),
         sku: 'PROD-025',
-        nombre: 'Monitor LED ÔÇö Modelo T3',
+        nombre: 'Monitor LED — Modelo T3',
         cantidad: 2,
         precio_unitario: Decimal128('509.00')
       }
@@ -207,14 +207,14 @@ Productos del ranking: 55
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e04e'),
         sku: 'PROD-015',
-        nombre: 'Monitor LED ÔÇö Modelo T2',
+        nombre: 'Monitor LED — Modelo T2',
         cantidad: 2,
         precio_unitario: Decimal128('504.00')
       },
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e057'),
         sku: 'PROD-024',
-        nombre: 'Mouse inal├ímbrico ÔÇö Modelo T3',
+        nombre: 'Mouse inalámbrico — Modelo T3',
         cantidad: 3,
         precio_unitario: Decimal128('69.00')
       }
@@ -226,21 +226,21 @@ Productos del ranking: 55
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e052'),
         sku: 'PROD-019',
-        nombre: 'Disco SSD externo ÔÇö Modelo T2',
+        nombre: 'Disco SSD externo — Modelo T2',
         cantidad: 3,
         precio_unitario: Decimal128('284.00')
       },
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e05b'),
         sku: 'PROD-028',
-        nombre: 'Parlante port├ítil ÔÇö Modelo T3',
+        nombre: 'Parlante portátil — Modelo T3',
         cantidad: 1,
         precio_unitario: Decimal128('139.00')
       },
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e064'),
         sku: 'PROD-037',
-        nombre: 'Cargador USB-C ÔÇö Modelo T4',
+        nombre: 'Cargador USB-C — Modelo T4',
         cantidad: 2,
         precio_unitario: Decimal128('64.00')
       }
@@ -252,14 +252,14 @@ Productos del ranking: 55
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e05a'),
         sku: 'PROD-027',
-        nombre: 'Cargador USB-C ÔÇö Modelo T3',
+        nombre: 'Cargador USB-C — Modelo T3',
         cantidad: 2,
         precio_unitario: Decimal128('59.00')
       },
       {
         producto_id: ObjectId('6b0a77f218d1a5bd18e4e063'),
         sku: 'PROD-036',
-        nombre: 'Tel├®fono inteligente ÔÇö Modelo T4',
+        nombre: 'Teléfono inteligente — Modelo T4',
         cantidad: 3,
         precio_unitario: Decimal128('814.00')
       }
@@ -267,7 +267,7 @@ Productos del ranking: 55
   }
 ]
 
-=== 5. Direcciones mediante notaci├│n punto ===
+=== 5. Direcciones mediante notación punto ===
 [
   {
     codigo_cliente: 'CLI-001',
@@ -326,7 +326,7 @@ Productos del ranking: 55
   }
 ]
 
-=== 6. Agregaci├│n por estado ===
+=== 6. Agregacion por estado ===
 [
   {
     _id: 'en_camino',
@@ -355,7 +355,7 @@ Productos del ranking: 55
   }
 ]
 
-=== 7. Inserci├│n, actualizaci├│n y eliminaci├│n controlada ===
+=== 7. Inserción, actualización y eliminación controlada ===
 {
   acknowledged: true,
   insertedId: ObjectId('6b0a7dfdc425e6acee85b2d3')
@@ -405,17 +405,17 @@ Productos del ranking: 55
   deletedCount: 1
 }
 
-=== 8. Rechazo de stock inv├ílido ===
-Validaci├│n rechazada correctamente. C├│digo: 121
+=== 8. Rechazo de stock inválido ===
+Validación rechazada correctamente. Código: 121
 
 === 9. Rechazo de SKU duplicado ===
-Duplicado rechazado. C├│digo: 11000
+Duplicado rechazado. Código: 11000
 
 CRUD y validadores: comprobaciones completadas.
 
-=== Índices ESR ===
+=== �ndices ESR ===
 
-=== ├ìndices existentes ===
+=== Índices existentes ===
 [
   {
     v: 2,
@@ -497,7 +497,7 @@ CRUD y validadores: comprobaciones completadas.
   executionTimeMillis: 0
 }
 
-=== ├ìndice ESR forzado ===
+=== Índice ESR forzado ===
 {
   plan: {
     stage: 'FETCH',
@@ -580,7 +580,7 @@ CRUD y validadores: comprobaciones completadas.
   totalKeysExamined: 31,
   executionTimeMillis: 0
 }
-Tama├▒o de ├¡ndices en bytes: 118784
+Tamaño de índices en bytes: 118784
 Interpretar los resultados reales; no asumir una latencia fija.
 
 === Agregaciones ===
@@ -589,40 +589,40 @@ Interpretar los resultados reales; no asumir una latencia fija.
 [
   {
     _id: 'PROD-049',
-    nombre: 'Disco SSD externo ÔÇö Modelo T5',
+    nombre: 'Disco SSD externo — Modelo T5',
     unidades: 5,
     ingresos: Decimal128('1495.00')
   },
   {
     _id: 'PROD-031',
-    nombre: 'Aud├¡fonos Bluetooth ÔÇö Modelo T4',
+    nombre: 'Audífonos Bluetooth — Modelo T4',
     unidades: 4,
     ingresos: Decimal128('416.00')
   },
   {
     _id: 'PROD-059',
-    nombre: 'Disco SSD externo ÔÇö Modelo T6',
+    nombre: 'Disco SSD externo — Modelo T6',
     unidades: 4,
     ingresos: Decimal128('1216.00')
   },
   {
     _id: 'PROD-004',
-    nombre: 'Mouse inal├ímbrico ÔÇö Modelo T1',
+    nombre: 'Mouse inalámbrico — Modelo T1',
     unidades: 3,
     ingresos: Decimal128('177.00')
   },
   {
     _id: 'PROD-005',
-    nombre: 'Monitor LED ÔÇö Modelo T1',
+    nombre: 'Monitor LED — Modelo T1',
     unidades: 3,
     ingresos: Decimal128('1497.00')
   }
 ]
 
-=== Facturaci├│n entregada y ticket promedio por distrito ===
+=== Facturación entregada y ticket promedio por distrito ===
 [
   {
-    _id: 'Veintis├®is de Octubre',
+    _id: 'Veintiséis de Octubre',
     pedidos: 6,
     ingresos: Decimal128('15457.00'),
     ticket_promedio: Decimal128('2576.166666666666666666666666666667')
@@ -634,7 +634,7 @@ Interpretar los resultados reales; no asumir una latencia fija.
     ticket_promedio: Decimal128('2945.60')
   },
   {
-    _id: 'La Uni├│n',
+    _id: 'La Unión',
     pedidos: 4,
     ingresos: Decimal128('10798.00'),
     ticket_promedio: Decimal128('2699.50')
@@ -659,41 +659,41 @@ Interpretar los resultados reales; no asumir una latencia fija.
   }
 ]
 
-=== Cat├ílogo y comercios mediante lookup ===
+=== Catálogo y comercios mediante lookup ===
 [
   {
     sku: 'PROD-092',
-    nombre: 'Laptop port├ítil ÔÇö Modelo T10',
+    nombre: 'Laptop portátil — Modelo T10',
     precio: Decimal128('1944.00'),
-    comercio: 'Tienda tecnol├│gica de prueba 2'
+    comercio: 'Tienda tecnológica de prueba 2'
   },
   {
     sku: 'PROD-082',
-    nombre: 'Laptop port├ítil ÔÇö Modelo T9',
+    nombre: 'Laptop portátil — Modelo T9',
     precio: Decimal128('1939.00'),
-    comercio: 'Tienda tecnol├│gica de prueba 1'
+    comercio: 'Tienda tecnológica de prueba 1'
   },
   {
     sku: 'PROD-072',
-    nombre: 'Laptop port├ítil ÔÇö Modelo T8',
+    nombre: 'Laptop portátil — Modelo T8',
     precio: Decimal128('1934.00'),
-    comercio: 'Tienda tecnol├│gica de prueba 10'
+    comercio: 'Tienda tecnológica de prueba 10'
   },
   {
     sku: 'PROD-062',
-    nombre: 'Laptop port├ítil ÔÇö Modelo T7',
+    nombre: 'Laptop portátil — Modelo T7',
     precio: Decimal128('1929.00'),
-    comercio: 'Tienda tecnol├│gica de prueba 9'
+    comercio: 'Tienda tecnológica de prueba 9'
   },
   {
     sku: 'PROD-042',
-    nombre: 'Laptop port├ítil ÔÇö Modelo T5',
+    nombre: 'Laptop portátil — Modelo T5',
     precio: Decimal128('1919.00'),
-    comercio: 'Tienda tecnol├│gica de prueba 7'
+    comercio: 'Tienda tecnológica de prueba 7'
   }
 ]
 
-=== Pagos agrupados por m├®todo y estado ===
+=== Pagos agrupados por método y estado ===
 [
   {
     _id: {
@@ -830,53 +830,53 @@ carrito:CLI-024
 carrito:CLI-015
 carrito:CLI-017
 
-=== Expiración natural de una clave ===
+=== Expiraci�n natural de una clave ===
 OK
 TTL inicial:
 4
-Expiración natural: OK
+Expiraci�n natural: OK
 TTL final: -2
 
 === Cache-Aside ===
 CACHE MISS
 Datos recuperados de MongoDB y almacenados en Redis.
-Tiempo completo de la operaci├│n: 1464 ms
+Tiempo completo de la operación: 1464 ms
 CACHE HIT - 295 ms
 Lecturas MongoDB en las primeras dos solicitudes: 1
 TTL restante:
 299
 CACHE MISS
 Datos recuperados de MongoDB y almacenados en Redis.
-Tiempo completo de la operaci├│n: 1402 ms
-Invalidaci├│n y actualizaci├│n del cat├ílogo: OK
+Tiempo completo de la operación: 1402 ms
+Invalidación y actualización del catálogo: OK
 CACHE MISS
 Datos recuperados de MongoDB y almacenados en Redis.
-Tiempo completo de la operaci├│n: 1915 ms
-Cat├ílogo restaurado:
+Tiempo completo de la operación: 1915 ms
+Catálogo restaurado:
 
-[32;1msku     [0m[32;1m nombre                         [0m[32;1m precio[0m[32;1m stock[0m
-[32;1m---     [0m [32;1m------                         [0m [32;1m------[0m [32;1m-----[0m
-PROD-001 Aud├¡fonos Bluetooth ÔÇö Modelo T1 89.00     20
-PROD-011 Aud├¡fonos Bluetooth ÔÇö Modelo T2 94.00     30
-PROD-021 Aud├¡fonos Bluetooth ÔÇö Modelo T3 99.00     40
-PROD-031 Aud├¡fonos Bluetooth ÔÇö Modelo T4 104.00    50
-PROD-041 Aud├¡fonos Bluetooth ÔÇö Modelo T5 109.00    20
-PROD-061 Aud├¡fonos Bluetooth ÔÇö Modelo T7 119.00    40
-PROD-071 Aud├¡fonos Bluetooth ÔÇö Modelo T8 124.00    50
-PROD-008 Parlante port├ítil ÔÇö Modelo T1   129.00    27
-PROD-081 Aud├¡fonos Bluetooth ÔÇö Modelo T9 129.00    20
-PROD-018 Parlante port├ítil ÔÇö Modelo T2   134.00    37
-PROD-028 Parlante port├ítil ÔÇö Modelo T3   139.00    47
-PROD-038 Parlante port├ítil ÔÇö Modelo T4   144.00    57
-PROD-048 Parlante port├ítil ÔÇö Modelo T5   149.00    27
-PROD-058 Parlante port├ítil ÔÇö Modelo T6   154.00    37
-PROD-088 Parlante port├ítil ÔÇö Modelo T9   169.00    27
-PROD-098 Parlante port├ítil ÔÇö Modelo T10  174.00    37
+sku      nombre                          precio stock
+---      ------                          ------ -----
+PROD-001 Audífonos Bluetooth — Modelo T1 89.00     20
+PROD-011 Audífonos Bluetooth — Modelo T2 94.00     30
+PROD-021 Audífonos Bluetooth — Modelo T3 99.00     40
+PROD-031 Audífonos Bluetooth — Modelo T4 104.00    50
+PROD-041 Audífonos Bluetooth — Modelo T5 109.00    20
+PROD-061 Audífonos Bluetooth — Modelo T7 119.00    40
+PROD-071 Audífonos Bluetooth — Modelo T8 124.00    50
+PROD-008 Parlante portátil — Modelo T1   129.00    27
+PROD-081 Audífonos Bluetooth — Modelo T9 129.00    20
+PROD-018 Parlante portátil — Modelo T2   134.00    37
+PROD-028 Parlante portátil — Modelo T3   139.00    47
+PROD-038 Parlante portátil — Modelo T4   144.00    57
+PROD-048 Parlante portátil — Modelo T5   149.00    27
+PROD-058 Parlante portátil — Modelo T6   154.00    37
+PROD-088 Parlante portátil — Modelo T9   169.00    27
+PROD-098 Parlante portátil — Modelo T10  174.00    37
 
 Lecturas totales a MongoDB: 3
 Los tiempos incluyen Docker y arranque de CLI.
 
-=== Auditor├¡a integrada ===
+=== Auditoría integrada ===
 Comparaciones correctas: 409
 TTL carrito: 7177
 TTL ranking: 3577
@@ -884,7 +884,7 @@ Coherencia MongoDB - Redis: OK
 
 === Persistencia ===
 Background saving started
-├Ültimo guardado:
+Último guardado:
 1795849749
 # Persistence
 loading:0
@@ -923,7 +923,7 @@ aof_pending_rewrite:0
 aof_buffer_length:0
 aof_pending_bio_fsync:0
 aof_delayed_fsync:0
-Reiniciando ├║nicamente Redis de MegaShop...
+Reiniciando únicamente Redis de MegaShop...
  Container megashop-tecnologia-redis-1 Restarting 
  Container megashop-tecnologia-redis-1 Started 
 Clave recuperada: megashop-persistencia-25ae20bf66cd427d8e09c5dbcb58c716
@@ -985,9 +985,9 @@ mem_allocator:jemalloc-5.3.0
 active_defrag_running:0
 lazyfree_pending_objects:0
 lazyfreed_objects:0
-Persistencia despu├®s de reinicio ordenado: OK
+Persistencia después de reinicio ordenado: OK
 
-=== Auditor├¡a final ===
+=== Auditoría final ===
 clientes: 80
 comercios: 10
 productos: 100
@@ -996,7 +996,7 @@ pedidos: 150
 carritos: 50
 pagos: 120
 TOTAL: 530
-Auditor├¡a de referencias, importes, estados y fechas: OK.
+Auditoría de referencias, importes, estados y fechas: OK.
 Comparaciones correctas: 409
 TTL carrito: 7169
 TTL ranking: 3568
