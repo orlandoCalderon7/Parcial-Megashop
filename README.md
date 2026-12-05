@@ -575,20 +575,57 @@ MongoDB seleccionó también el índice en el plan no forzado.
 Debido al tamaño del dataset, los tiempos registrados no
 demuestran una reducción de latencia interna de MongoDB.
 
+```mermaid
+flowchart TD
+    Q["<b>Evaluación del Índice ESR (esr_pedidos)</b><br/>db.pedidos.find(...).sort({ total: -1 }).explain('executionStats')"]
+
+    Q --> C["<b>COLLSCAN (Sin índice)</b>"]
+    Q --> I["<b>IXSCAN (Con índice ESR)</b>"]
+
+    C --> C1["Documentos recuperados: 30"]
+    C --> C2["Documentos examinados: 150"]
+    C --> C3["Claves examinadas: 0"]
+    C --> C4["Ordenamiento adicional (SORT): Sí"]
+    C --> C5["Tiempo de ejecución: 0 ms"]
+
+    I --> I1["Documentos recuperados: 30"]
+    I --> I2["Documentos examinados: 30"]
+    I --> I3["Claves examinadas: 31"]
+    I --> I4["Ordenamiento adicional (SORT): No"]
+    I --> I5["Tiempo de ejecución: 0 ms"]
+```
+
 ### Evaluación Cache-Aside
 
 | Indicador | Resultado |
 |---|---:|
-| Cache Miss | 1464 ms |
-| Cache Hit | 295 ms |
+| Cache Miss | 1277 ms |
+| Cache Hit | 308 ms |
 | TTL configurado | 300 segundos |
 | TTL observado | 299 segundos |
 | Lecturas MongoDB para dos solicitudes | 1 |
-| Reducción de tiempo observada | 79.85% |
+| Reducción de tiempo observada | 75.88% |
 
 La medición incluye Docker y el arranque de las consolas.
 Corresponde a una ejecución individual, no a un benchmark
 estadístico ni a la latencia interna de los motores.
+
+```mermaid
+flowchart TD
+    CA["<b>Evaluación Cache-Aside (MongoDB + Redis)</b><br/>Clave: cache:producto:PROD-004"]
+
+    CA --> M["<b>1. Cache Miss (1277 ms)</b><br/>Redis vacío → Lectura en MongoDB → Guarda en Redis"]
+    CA --> H["<b>2. Cache Hit (308 ms)</b><br/>Lectura directa desde Redis (sin consultar MongoDB)"]
+
+    M --> RES["<b>Resultados de la Evaluación</b>"]
+    H --> RES
+
+    RES --> R1["TTL configurado: 300 segundos"]
+    RES --> R2["TTL observado: 299 segundos"]
+    RES --> R3["Lecturas MongoDB (2 solicitudes): 1"]
+    RES --> R4["Reducción de tiempo observada: 75.88%"]
+```
+````[cite: 13]
 
 ### Evaluación de Redis
 
