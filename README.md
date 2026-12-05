@@ -20,18 +20,18 @@ Querevalu Puescas Elmer David
 
 ## Índice
 
-1. Análisis del caso
-2. Objetivos y arquitectura
-3. Entidades y patrones de acceso
-4. Diccionario de datos
-5. Validación e índices
-6. Modelo Redis
-7. Consultas implementadas
-8. Cache-Aside y persistencia
-9. Comparación tecnológica
-10. Instalación y ejecución
-11. Pruebas y evidencias
-12. Conclusiones
+1. [Análisis del caso](#1-análisis-del-caso)
+2. [Objetivos y arquitectura](#2-objetivos-y-arquitectura)
+3. [Entidades y patrones de acceso](#3-entidades-y-patrones-de-acceso)
+4. [Diccionario de datos](#4-diccionario-de-datos)
+5. [Validación e índices](#5-validación-e-índices)
+6. [Modelo Redis](#6-modelo-redis)
+7. [Consultas implementadas](#7-consultas-implementadas)
+8. [Cache-Aside y persistencia](#8-cache-aside-y-persistencia)
+9. [Comparación tecnológica](#9-comparación-tecnológica)
+10. [Instalación y ejecución](#10-instalación-y-ejecución)
+11. [Pruebas y evidencias](#11-pruebas-y-evidencias)
+12. [Conclusiones](#12-conclusiones)
 
 ## 1. Análisis del caso
 
