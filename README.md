@@ -4,7 +4,7 @@
 
 **Institución:** Zegel
 
-**Docente:** Félix Rafael Contreras Martínez
+**Docente:** Contreras Martínez Félix Rafael 
 
 **Periodo:** 2026-II
 
@@ -438,6 +438,8 @@ pwsh -ExecutionPolicy Bypass -File .\scripts\inicializar.ps1
 Las pruebas funcionales fueron ejecutadas en Windows mediante
 PowerShell 7.7 y Docker Desktop el 28 de noviembre de 2026.
 
+### Ejecución de comandos en la Consola de Mongosh
+
 Consultar un solo producto
 
 ```powershell
@@ -465,7 +467,66 @@ flowchart LR
     TAG --> T1["'catalogo'"]
     TAG --> T2["'Audio'"]
 ```
+Buscar un producto específico
 
+```powershell
+Buscar un producto específico
+```
+```mermaid
+flowchart LR
+    DOC["<b>Colección: productos</b><br/>db.productos.find({ sku: 'PROD-004' })"]
+
+    DOC --> ID["_id: ObjectId('6b139a745083cf789b6ed538')"]
+    DOC --> SKU["sku: 'PROD-004'"]
+    DOC --> COM["comercio_id: ObjectId('6b139a745083cf789b6ed52f')"]
+    DOC --> NOM["nombre: 'Mouse inalámbrico – Modelo T1'"]
+    DOC --> CAT["categoria: 'Periféricos'"]
+    DOC --> PRE["precio: Decimal128('59.00')"]
+    DOC --> STK["stock: 23"]
+    DOC --> EST["estado: 'disponible'"]
+    DOC --> FEC["fecha_actualizacion: ISODate('2026-12-05T05:00:36.891Z')"]
+
+    DOC --> ESP["<b>especificaciones (Objeto)</b>"]
+    ESP --> SEN["sensor: 'Óptico'"]
+
+    DOC --> TAG["<b>tags (Arreglo)</b>"]
+    TAG --> T1["'catalogo'"]
+    TAG --> T2["'Periféricos'"]
+```
+
+Contar los productos existentes
+
+```powershell
+db.productos.countDocuments()
+```
+
+```mermaid
+flowchart LR
+    DB["<b>Base de datos: megashop_db</b>"] --> CMD["db.productos.countDocuments()"]
+    CMD --> RES["<b>Total de documentos:</b> 100"]
+```
+
+### Ejecución de comandos en el Workbench de Redis Insight
+
+```powershell
+SET demo:sesion:CLI-001 '{"cliente":"CLI-001","rol":"CLIENTE"}' EX 1800
+GET demo:sesion:CLI-001
+TTL demo:sesion:CLI-001
+```
+
+```mermaid
+flowchart TD
+    R["<b>Redis: Sesión Temporal</b><br/>Clave: demo:sesion:CLI-001"]
+
+    R --> S1["<b>1. SET</b> demo:sesion:CLI-001<br/>'{cliente: CLI-001, rol: CLIENTE}' EX 1800"]
+    S1 --> R1["Respuesta: OK"]
+
+    R1 --> S2["<b>2. GET</b> demo:sesion:CLI-001"]
+    S2 --> R2["Respuesta: '{cliente: CLI-001, rol: CLIENTE}'"]
+
+    R2 --> S3["<b>3. TTL</b> demo:sesion:CLI-001"]
+    S3 --> R3["Respuesta: (integer) 1800 s"]
+```
 
 ### Resultados funcionales
 
