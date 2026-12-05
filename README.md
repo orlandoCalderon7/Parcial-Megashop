@@ -3,10 +3,20 @@
 ## Evaluación parcial — Bases de Datos no Relacionales
 
 **Institución:** Zegel
+
 **Docente:** Félix Rafael Contreras Martínez
+
 **Periodo:** 2026-II
+
 **Grupo:** 05
-**Integrantes:** Calderon Agip Jose Orlando, Pomacarhua Alberco Hilda Lisbet, Querevalu Puescas Elmer David
+
+**Integrantes:** 
+
+Calderon Agip Jose Orlando
+
+Pomacarhua Alberco Hilda Lisbet
+
+Querevalu Puescas Elmer David
 
 ## Índice
 
@@ -406,13 +416,56 @@ Salir mediante exit.
 MongoDB Compass puede conectarse a localhost:27018
 utilizando las credenciales locales de .env y autenticación admin.
 
-RedisInsight externo es opcional y puede conectarse a localhost:6380.
+Redis Insight se inicia automáticamente con Docker Compose en http://localhost:5540.
+
+Para conectarlo al contenedor de Redis, utilizar la URL interna redis://default:<REDIS_PASSWORD>@redis:6379 (tomando <REDIS_PASSWORD> del archivo .env). 
+
 No se requiere Redis Stack para las estructuras nativas utilizadas.
+
+
+En Windows, si otra persona ejecuta pwsh -File .\scripts\inicializar.ps1,
+
+PowerShell suele bloquear el script con un error de firma (SecurityError).
+
+Puedes prevenirlo cambiando el comando inicial a:
+
+```powershell
+pwsh -ExecutionPolicy Bypass -File .\scripts\inicializar.ps1
+```
 
 ## 11. Pruebas y evidencias
 
 Las pruebas funcionales fueron ejecutadas en Windows mediante
 PowerShell 7.7 y Docker Desktop el 28 de noviembre de 2026.
+
+Consultar un solo producto
+
+```powershell
+db.productos.findOne()
+```
+
+```mermaid
+flowchart LR
+    DOC["<b>Colección: productos</b><br/>db.productos.findOne()"]
+
+    DOC --> ID["_id: ObjectId('6b139a745083cf789b6ed535')"]
+    DOC --> SKU["sku: 'PROD-001'"]
+    DOC --> COM["comercio_id: ObjectId('6b139a745083cf789b6ed52c')"]
+    DOC --> NOM["nombre: 'Audífonos Bluetooth – Modelo T1'"]
+    DOC --> CAT["categoria: 'Audio'"]
+    DOC --> PRE["precio: Decimal128('89.00')"]
+    DOC --> STK["stock: 20"]
+    DOC --> EST["estado: 'disponible'"]
+    DOC --> FEC["fecha_actualizacion: ISODate('2026-12-05T05:00:36.891Z')"]
+
+    DOC --> ESP["<b>especificaciones (Objeto)</b>"]
+    ESP --> CON["conexion: 'Bluetooth'"]
+
+    DOC --> TAG["<b>tags (Arreglo)</b>"]
+    TAG --> T1["'catalogo'"]
+    TAG --> T2["'Audio'"]
+```
+
 
 ### Resultados funcionales
 
