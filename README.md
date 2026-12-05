@@ -625,7 +625,7 @@ flowchart TD
     RES --> R3["Lecturas MongoDB (2 solicitudes): 1"]
     RES --> R4["Reducción de tiempo observada: 75.88%"]
 ```
-````[cite: 13]
+
 
 ### Evaluación de Redis
 
