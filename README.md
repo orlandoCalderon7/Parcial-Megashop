@@ -263,14 +263,6 @@ La atomicidad de MongoDB se aplica a un documento individual.
 Las operaciones sobre MongoDB y Redis no constituyen una
 transacción distribuida.
 
-**1. Pedidos de un cliente (ordenado por fecha descendiente).**
-
-const cliente = db.clientes.findOne({ codigo_cliente: "CLI-001" });
-db.pedidos.find(
-  { cliente_id: cliente._id },
-  { _id: 0, codigo_pedido: 1, fecha_pedido: 1, total: 1, estado_actual: 1 }
-).sort({ fecha_pedido: -1 }).toArray();
-
 ## 8. Cache-Aside y persistencia
 
 El script cache_aside.ps1 ejecuta una primera consulta sin caché,
@@ -321,6 +313,18 @@ manteniendo referencias para entidades independientes.
 La decisión no presupone que NoSQL sea siempre más rápido.
 El rendimiento depende del volumen, los índices, el hardware
 y las consultas reales.
+
+## Comparación con una Alternativa Relacional
+
+A continuación, se contrasta la solución políglota implementada (MongoDB + Redis) frente a una arquitectura relacional tradicional (por ejemplo, PostgreSQL o SQL Server) para el caso MegaShop:
+
+| Dimensión | Propuesta NoSQL (MongoDB + Redis) | Alternativa Relacional (SQL) |
+| :--- | :--- | :--- |
+| **Catálogo heterogéneo** | **Ventaja:** Atributos variables en `especificaciones` sin tablas EAV ni columnas nulas. | **Limitación:** Requiere tablas auxiliares o columnas `JSONB` para productos distintos. |
+| **Lectura de pedidos** | **Ventaja:** Ítems, dirección e historial se recuperan en un solo documento sin *joins*. | **Limitación:** Exige unir 4 o 5 tablas (`pedidos`, `detalle`, `direcciones`, `historial`). |
+| **Integridad referencial** | **Limitación:** Sin claves foráneas nativas; requiere validación aplicativa y auditoría (`06_auditoria_integridad.js`). | **Ventaja:** Claves foráneas y restricciones `CHECK` garantizadas por el motor. |
+| **Transacciones** | **Limitación:** Atomicidad nativa por documento; sincronización MongoDB-Redis eventual. | **Ventaja:** Transacciones ACID multi-tabla nativas, ideales para contabilidad estricta. |
+| **Datos volátiles y caché** | **Ventaja:** Redis ofrece TTL nativo y estructuras en RAM para carritos, sesiones y estados. | **Limitación:** El almacenamiento en disco y la limpieza de sesiones vencidas generan sobrecarga. |
 
 ## 10. Instalación y ejecución
 
@@ -470,7 +474,7 @@ flowchart LR
 Buscar un producto específico
 
 ```powershell
-Buscar un producto específico
+db.productos.find({ sku: 'PROD-004' })
 ```
 ```mermaid
 flowchart LR
@@ -507,6 +511,14 @@ flowchart LR
 ```
 
 ### Ejecución de comandos en el Workbench de Redis Insight
+
+Para demostrar el manejo de sesiones activas en memoria sin sobrecargar MongoDB, se utilizan claves de tipo **String** con expiración automática (**TTL**):
+
+Guarda en la memoria RAM de Redis una sesión temporal para el cliente CLI-001 que se borra sola a los 30 minutos
+
+Lee y recupera desde la memoria RAM el valor guardado para la sesión del cliente CLI-001C
+
+Consulta cuántos segundos le quedan de vida a la sesión del cliente CLI-001 antes de eliminarse automáticamente de la memoria RAM
 
 ```powershell
 SET demo:sesion:CLI-001 '{"cliente":"CLI-001","rol":"CLIENTE"}' EX 1800
