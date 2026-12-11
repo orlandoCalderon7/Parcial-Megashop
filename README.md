@@ -20,8 +20,8 @@ Querevalu Puescas Elmer David
 
 ## Índice
 
-1. [Instalación, ejecución y conexión](#1-instalación-ejecución-y-conexión)
-2. [Análisis del caso](#2-análisis-del-caso)
+1. [Análisis del caso](#1-análisis-del-caso)
+2. [Instalación, ejecución y conexión](#2-instalación-ejecución-y-conexión)
 3. [Objetivos y arquitectura](#3-objetivos-y-arquitectura)
 4. [Entidades y patrones de acceso](#4-entidades-y-patrones-de-acceso)
 5. [Diccionario de datos](#5-diccionario-de-datos)
@@ -33,7 +33,21 @@ Querevalu Puescas Elmer David
 11. [Pruebas y evidencias](#11-pruebas-y-evidencias)
 12. [Conclusiones](#12-conclusiones)
 
-## 1. Instalación, ejecución y conexión
+
+## 1. Análisis del caso
+
+MegaShop es una propuesta académica de comercio electrónico
+y delivery de productos tecnológicos en Piura.
+
+El uso de hojas de cálculo dificulta mantener identificadores únicos,
+relacionar clientes con pedidos y recuperar información rápidamente.
+
+La solución utiliza persistencia políglota mediante MongoDB y Redis.
+
+Todos los datos del laboratorio son ficticios. Los importes se
+expresan en soles peruanos.
+
+## 2. Instalación, ejecución y conexión
 
 **Requisitos:** Windows, Git, PowerShell 7.3 o superior y Docker Desktop en ejecución. MongoDB Compass es opcional.
 
@@ -120,19 +134,6 @@ Para conservar los datos, mantener el `.env` y los volúmenes existentes.
 | Ejecutar las pruebas | `pwsh -ExecutionPolicy Bypass -File .\scripts\probar.ps1` |
 | Reconstruir los datos de Redis | `pwsh -ExecutionPolicy Bypass -File .\scripts\sincronizar_redis.ps1` |
 | Demostrar un cambio de estado de pedido | `pwsh -ExecutionPolicy Bypass -File .\scripts\actualizar_estado.ps1` |
-
-## 2. Análisis del caso
-
-MegaShop es una propuesta académica de comercio electrónico
-y delivery de productos tecnológicos en Piura.
-
-El uso de hojas de cálculo dificulta mantener identificadores únicos,
-relacionar clientes con pedidos y recuperar información rápidamente.
-
-La solución utiliza persistencia políglota mediante MongoDB y Redis.
-
-Todos los datos del laboratorio son ficticios. Los importes se
-expresan en soles peruanos.
 
 ## 3. Objetivos y arquitectura
 
