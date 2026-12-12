@@ -18,6 +18,11 @@ Pomacarhua Alberco Hilda Lisbet
 
 Querevalu Puescas Elmer David
 
+**Link del video** 
+
+https://www.youtube.com/watch?v=4PLYzyuXtdE
+
+
 ## Índice
 
 1. [Análisis del caso](#1-análisis-del-caso)
